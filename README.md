@@ -11,7 +11,9 @@ Ce dépôt suit mon apprentissage de Java. Chaque exercice est rangé dans le pa
 
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
+| POO | Héros | Interface, `implements`, `@Override`, `List<Hero>`, polymorphisme |
 
+Mes réponses aux questions de réflexion de chaque exercice sont dans [REFLEXION.md](REFLEXION.md).
 
 ## 🛠️ Technologies et outils
 - Java 25
@@ -24,9 +26,12 @@ Ce dépôt suit mon apprentissage de Java. Chaque exercice est rangé dans le pa
 ```
 java-fondamentaux/
 ├── src/main/java/com/ada/spedev/lucille/
+│   └── poo/
+│       └── heroes/      ← interface Hero, Warrior, Mage, Archer, Team
 ├── src/test/java/com/ada/spedev/lucille/
 ├── pom.xml
-└── README.md
+├── README.md
+└── REFLEXION.md
 ```
 
 ## 🚀 Lancer un exercice
@@ -37,11 +42,11 @@ java-fondamentaux/
 1. Cloner le dépôt : `git clone https://github.com/Lucille-R/java-fondamentaux.git`
 2. Ouvrir le dossier `java-fondamentaux` dans IntelliJ (le projet Maven est détecté automatiquement).
 3. Ouvrir le `Main` d'un exercice et lancer sa méthode `main`.
-4. Pour les tests : panneau Maven → Lifecycle → `test`.
 
 **En ligne de commande** (Maven installé)
 ```bash
-mvn test
+mvn compile
+java -cp target/classes com.ada.spedev.lucille.poo.heroes.Main
 ```
 
 ## 👤 Auteure
