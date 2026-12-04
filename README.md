@@ -12,6 +12,7 @@ Ce dépôt suit mon apprentissage de Java. Chaque exercice est rangé dans le pa
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
 | POO | Héros | Interface, `implements`, `@Override`, `List<Hero>`, polymorphisme |
+| POO | Playlist | Objet comme attribut |
 
 Mes réponses aux questions de réflexion de chaque exercice sont dans [REFLEXION.md](REFLEXION.md).
 
@@ -27,7 +28,8 @@ Mes réponses aux questions de réflexion de chaque exercice sont dans [REFLEXIO
 java-fondamentaux/
 ├── src/main/java/com/ada/spedev/lucille/
 │   └── poo/
-│       └── heroes/      ← interface Hero, Warrior, Mage, Archer, Team
+│       ├── heroes/      ← interface Hero, Warrior, Mage, Archer, Team
+│       └── playlist/    ← Artist, Song, Playlist
 ├── src/test/java/com/ada/spedev/lucille/
 ├── pom.xml
 ├── README.md
@@ -47,6 +49,7 @@ java-fondamentaux/
 ```bash
 mvn compile
 java -cp target/classes com.ada.spedev.lucille.poo.heroes.Main
+java -cp target/classes com.ada.spedev.lucille.poo.playlist.Main
 ```
 
 ## 👤 Auteure

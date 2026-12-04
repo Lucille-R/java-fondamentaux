@@ -30,3 +30,22 @@ Elle déclare seulement **ce que** chaque classe doit savoir faire (pas **commen
 Elle permet de traiter des objets différents de la même façon.  
 *Pour partager le code commun, il faudrait une **classe mère abstraite** 
 (`extends` au lieu de `implements`).*
+
+---
+
+## POO · Playlist (objet comme attribut)
+
+### Étape 1 : la playlist
+
+**1. `Song` a un attribut `artist` de type `Artist`, et non un `String`.**  
+**Pour afficher le nom de l'artiste d'une chanson, qu'avez-vous écrit ? Pourquoi faut-il deux appels ?**  
+J'ai écrit `song.getArtist().getName()`.  
+Le premier appel, `getArtist()`, renvoie l'**objet** `Artist` de la chanson, et non son nom.  
+Le second appel, `getName()`, renvoie le nom de cet objet `Artist`.  
+Il faut deux appels parce que la chanson ne connaît pas le nom de l'artiste : elle connaît
+seulement l'objet `Artist`, et c'est lui qui connaît son nom.
+
+**2. Votre playlist contient trois `Song`, et deux d'entre elles sont de Queen.**  
+**Combien d'objets `Artist` existent dans votre programme ? Combien d'objets `Song` ?**  
+Il existe **2** objets `Artist` (Queen et Stromae) et **3** objets `Song`.  
+Chaque `new` crée un objet : j'ai écrit 2 fois `new Artist(...)` et 3 fois `new Song(...)`.
