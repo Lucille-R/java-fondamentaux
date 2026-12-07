@@ -22,6 +22,12 @@ public class Playlist {
         songs.add(song);
     }
 
+    public void printSongs() {
+        for (Song song : songs) {
+            System.out.println(song.getInformation());
+        }
+    }
+
     public int size() {
         return songs.size();
     }

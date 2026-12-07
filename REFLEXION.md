@@ -49,3 +49,20 @@ seulement l'objet `Artist`, et c'est lui qui connaît son nom.
 **Combien d'objets `Artist` existent dans votre programme ? Combien d'objets `Song` ?**  
 Il existe **2** objets `Artist` (Queen et Stromae) et **3** objets `Song`.  
 Chaque `new` crée un objet : j'ai écrit 2 fois `new Artist(...)` et 3 fois `new Song(...)`.
+
+### Étape 2 : l'artiste change de nom
+
+**1. Vous n'avez renommé qu'un seul objet `Artist`.**  
+**Que deviennent les deux titres de Queen dans la playlist ? Pourquoi ?**  
+Les deux titres affichent le nouveau nom, « Queen + Adam Lambert ».  
+Les deux chansons ne gardent pas une copie du nom : elles contiennent **le même objet** `queen`.  
+Quand je renomme cet objet, toutes les chansons qui le contiennent affichent le nouveau nom,
+car `getInformation()` demande le nom à l'artiste **au moment de l'affichage**.
+
+**2. `queen` et `otherQueen` portent le même nom.**  
+**`songsBy` trouve-t-il le même nombre de titres pour les deux ? Pourquoi ?**  
+Non : `songsBy(queen)` trouve 2 titres, et `songsBy(otherQueen)` n'en trouve aucun.  
+Dans `songsBy`, je compare les artistes avec `==`. Avec des objets, `==` ne compare pas
+leur contenu : il vérifie s'il s'agit du **même objet**, créé par le même `new`.  
+`otherQueen` a été créé par un autre `new` : c'est un second objet, distinct, même si son nom
+est identique. Aucune chanson ne le contient.

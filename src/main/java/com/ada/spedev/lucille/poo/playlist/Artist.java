@@ -15,4 +15,8 @@ public class Artist {
     public String getName() {
         return name;
     }
+
+    public void rename(String newName) {
+        this.name = newName;
+    }
 }

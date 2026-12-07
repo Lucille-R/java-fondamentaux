@@ -14,10 +14,21 @@ public class Main {
         playlist.add(dontStopMeNow);
         playlist.add(papaoutai);
 
+        System.out.println("--- Avant le renommage ---");
+        playlist.printSongs();
+
+        queen.rename("Queen + Adam Lambert");
+        System.out.println("--- Après le renommage ---");
+        playlist.printSongs();
+
+        Artist otherQueen = new Artist("Queen + Adam Lambert");
+
+        System.out.println();
         System.out.println(playlist.getName());
         System.out.println("Nombre de chansons : " + playlist.size());
         System.out.println("Durée totale : " + playlist.getTotalDuration());
-        System.out.println("Titre(s) de Queen : " + playlist.songsBy(queen));
+        System.out.println("Titre(s) de Queen : " + playlist.songsBy(queen).size());
         System.out.println("La plus longue : " + playlist.longest().getTitle());
+        System.out.println("Titre(s) de otherQueen : " + playlist.songsBy(otherQueen).size());
     }
 }

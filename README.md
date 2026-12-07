@@ -12,7 +12,7 @@ Ce dépôt suit mon apprentissage de Java. Chaque exercice est rangé dans le pa
 | Thème | Exercice | Notions pratiquées |
 |-------|----------|--------------------|
 | POO | Héros | Interface, `implements`, `@Override`, `List<Hero>`, polymorphisme |
-| POO | Playlist | Objet comme attribut |
+| POO | Playlist | Objet comme attribut, référence partagée |
 
 Mes réponses aux questions de réflexion de chaque exercice sont dans [REFLEXION.md](REFLEXION.md).
 
