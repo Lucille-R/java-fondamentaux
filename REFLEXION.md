@@ -66,3 +66,20 @@ Dans `songsBy`, je compare les artistes avec `==`. Avec des objets, `==` ne comp
 leur contenu : il vérifie s'il s'agit du **même objet**, créé par le même `new`.  
 `otherQueen` a été créé par un autre `new` : c'est un second objet, distinct, même si son nom
 est identique. Aucune chanson ne le contient.
+
+### Étape 3 : protéger la playlist
+
+**1. Que devient la playlist après `clear()`, avant votre correction ?**  
+**Comment l'avez-vous empêché, et pourquoi ça marche ?**  
+Avant la correction, la playlist est **vidée** : elle passe de 3 chansons à 0.  
+`getSongs()` renvoyait `songs`, c'est-à-dire **la vraie liste** de la playlist, et non une copie.
+Le `Main` avait donc un accès direct à cette liste, et `clear()` la vidait.  
+Le `private` protège l'**attribut**, mais pas l'**objet** qu'on laisse sortir par un getter.
+
+Pour l'empêcher, `getSongs()` renvoie maintenant `List.copyOf(songs)` : une **copie non modifiable**
+de la liste.  
+Le `Main` peut lire les chansons, mais pas modifier la liste : `clear()` est refusé avec une
+`UnsupportedOperationException`.  
+Et même si on pouvait modifier la copie, la vraie liste de la playlist n'en serait pas affectée :
+la playlist garde ses 3 chansons.  
+*C'est le principe de l'**encapsulation** : la classe contrôle elle-même ce qu'on peut faire de ses données.*

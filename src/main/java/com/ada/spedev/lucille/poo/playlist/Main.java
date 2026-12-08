@@ -25,10 +25,19 @@ public class Main {
 
         System.out.println();
         System.out.println(playlist.getName());
-        System.out.println("Nombre de chansons : " + playlist.size());
+        System.out.println("Nombre de chanson(s) : " + playlist.size());
         System.out.println("Durée totale : " + playlist.getTotalDuration());
         System.out.println("Titre(s) de Queen : " + playlist.songsBy(queen).size());
         System.out.println("La plus longue : " + playlist.longest().getTitle());
         System.out.println("Titre(s) de otherQueen : " + playlist.songsBy(otherQueen).size());
+        System.out.println();
+
+        try {
+            playlist.getSongs().clear();
+        } catch (UnsupportedOperationException exception) {
+            System.out.println("clear() refusé : la liste renvoyée par getSongs() est non modifiable");
+        }
+        System.out.println("--- Après List.copyOf ---");
+        System.out.println("Nombre de chanson(s) : " + playlist.size());
     }
 }
