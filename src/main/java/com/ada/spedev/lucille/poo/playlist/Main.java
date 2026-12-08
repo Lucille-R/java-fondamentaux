@@ -1,5 +1,7 @@
 package com.ada.spedev.lucille.poo.playlist;
 
+import java.util.List;
+
 public class Main {
     static void main() {
         Artist queen = new Artist("Queen");
@@ -8,6 +10,7 @@ public class Main {
         Song bohemianRhapsody = new Song("Bohemian Rhapsody", 355, queen);
         Song dontStopMeNow = new Song("Don't Stop Me Now", 209, queen);
         Song papaoutai = new Song("Papaoutai", 232, stromae);
+        Song formidable = new Song("Formidable", 213, stromae);
 
         Playlist playlist = new Playlist("My Playlist");
         playlist.add(bohemianRhapsody);
@@ -39,5 +42,17 @@ public class Main {
         }
         System.out.println("--- Après List.copyOf ---");
         System.out.println("Nombre de chanson(s) : " + playlist.size());
+        System.out.println();
+
+        Album racineCarree = new Album("Racine carrée", stromae);
+        List<Song> songsToAdd = List.of(papaoutai, formidable, bohemianRhapsody);
+        for (Song song : songsToAdd) {
+            try {
+                racineCarree.addSong(song);
+            } catch (IllegalArgumentException exception) {
+                System.out.println(exception.getMessage());
+            }
+        }
+        racineCarree.printAlbum();
     }
 }
